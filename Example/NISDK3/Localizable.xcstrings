@@ -23,6 +23,16 @@
         }
       }
     },
+    "All set. Start writing." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All set. Start writing."
+          }
+        }
+      }
+    },
     "Are you sure you want to delete all offline pages?" : {
       "localizations" : {
         "en" : {
@@ -133,6 +143,36 @@
         }
       }
     },
+    "Dotted" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotted"
+          }
+        }
+      }
+    },
+    "Draw a longer line, about the length of your thumb." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw a longer line, about the length of your thumb."
+          }
+        }
+      }
+    },
+    "Draw about the length of your thumb, somewhere you haven't tapped." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw about the length of your thumb, somewhere you haven't tapped."
+          }
+        }
+      }
+    },
     "Error" : {
       "localizations" : {
         "en" : {
@@ -163,6 +203,36 @@
         }
       }
     },
+    "Follow the printed row straight across." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow the printed row straight across."
+          }
+        }
+      }
+    },
+    "Grid" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grid"
+          }
+        }
+      }
+    },
+    "Height" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Height"
+          }
+        }
+      }
+    },
     "Input Password" : {
       "localizations" : {
         "en" : {
@@ -173,12 +243,62 @@
         }
       }
     },
+    "Last step. Trace along a printed row" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last step. Trace along a printed row"
+          }
+        }
+      }
+    },
     "Latest FW Version: %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Latest FW Version: %@"
+          }
+        }
+      }
+    },
+    "Let's do the spacing again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let's do the spacing again."
+          }
+        }
+      }
+    },
+    "Let's start the corners again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let's start the corners again."
+          }
+        }
+      }
+    },
+    "Lined" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lined"
+          }
+        }
+      }
+    },
+    "make event what you want." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "make event what you want."
           }
         }
       }
@@ -199,6 +319,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No firmware update available"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Now"
           }
         }
       }
@@ -273,6 +403,16 @@
         }
       }
     },
+    "One more to be sure of the spacing." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One more to be sure of the spacing."
+          }
+        }
+      }
+    },
     "Page %@ Note %@" : {
       "localizations" : {
         "en" : {
@@ -299,6 +439,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Page list: %@"
+          }
+        }
+      }
+    },
+    "Page size in millimeters" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page size in millimeters"
           }
         }
       }
@@ -373,22 +523,22 @@
         }
       }
     },
-    "Pen FW Version: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pen FW Version: %@"
-          }
-        }
-      }
-    },
     "Pen Firmware Update" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pen Firmware Update"
+          }
+        }
+      }
+    },
+    "Pen FW Version: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pen FW Version: %@"
           }
         }
       }
@@ -423,12 +573,32 @@
         }
       }
     },
+    "Plain" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plain"
+          }
+        }
+      }
+    },
     "Please Input Password" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please Input Password"
+          }
+        }
+      }
+    },
+    "Please stay on page %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please stay on page %@."
           }
         }
       }
@@ -453,12 +623,392 @@
         }
       }
     },
+    "Set up notebook" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set up notebook"
+          }
+        }
+      }
+    },
+    "Skip a few, then tap a crossing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip a few, then tap a crossing"
+          }
+        }
+      }
+    },
+    "Skip a few, then tap a dot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip a few, then tap a dot"
+          }
+        }
+      }
+    },
+    "Skip a few, then tap a line" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip a few, then tap a line"
+          }
+        }
+      }
+    },
+    "Start Over" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Over"
+          }
+        }
+      }
+    },
     "Symbol Event" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Symbol Event"
+          }
+        }
+      }
+    },
+    "Tap a crossing near the middle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a crossing near the middle"
+          }
+        }
+      }
+    },
+    "Tap a crossing on the bottom line" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a crossing on the bottom line"
+          }
+        }
+      }
+    },
+    "Tap a dot in the bottom row" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a dot in the bottom row"
+          }
+        }
+      }
+    },
+    "Tap a dot near the middle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a dot near the middle"
+          }
+        }
+      }
+    },
+    "Tap a line near the middle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a line near the middle"
+          }
+        }
+      }
+    },
+    "Tap any other crossing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap any other crossing"
+          }
+        }
+      }
+    },
+    "Tap any other dot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap any other dot"
+          }
+        }
+      }
+    },
+    "Tap any other line" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap any other line"
+          }
+        }
+      }
+    },
+    "Tap closer to the middle of a section." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap closer to the middle of a section."
+          }
+        }
+      }
+    },
+    "Tap further down the page." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap further down the page."
+          }
+        }
+      }
+    },
+    "Tap one you haven't tapped yet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap one you haven't tapped yet."
+          }
+        }
+      }
+    },
+    "Tap that quarter of your page: plain at the top, then lined, grid and dotted." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap that quarter of your page: plain at the top, then lined, grid and dotted."
+          }
+        }
+      }
+    },
+    "Tap the bottom left corner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the bottom left corner"
+          }
+        }
+      }
+    },
+    "Tap the bottom line" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the bottom line"
+          }
+        }
+      }
+    },
+    "Tap the bottom right corner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the bottom right corner"
+          }
+        }
+      }
+    },
+    "Tap the last one in the top row" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the last one in the top row"
+          }
+        }
+      }
+    },
+    "Tap the last one in the top row." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the last one in the top row."
+          }
+        }
+      }
+    },
+    "Tap the next crossing down" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the next crossing down"
+          }
+        }
+      }
+    },
+    "Tap the next dot down" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the next dot down"
+          }
+        }
+      }
+    },
+    "Tap the next line down" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the next line down"
+          }
+        }
+      }
+    },
+    "Tap the top left corner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the top left corner"
+          }
+        }
+      }
+    },
+    "Tap the top left corner again" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the top left corner again"
+          }
+        }
+      }
+    },
+    "Tap the top left line crossing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the top left line crossing"
+          }
+        }
+      }
+    },
+    "Tap the top left printed dot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the top left printed dot"
+          }
+        }
+      }
+    },
+    "Tap the top line" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the top line"
+          }
+        }
+      }
+    },
+    "Tap the top right corner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the top right corner"
+          }
+        }
+      }
+    },
+    "That doesn't line up with the other corners." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That doesn't line up with the other corners."
+          }
+        }
+      }
+    },
+    "That doesn't match the first corner. Try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That doesn't match the first corner. Try again."
+          }
+        }
+      }
+    },
+    "That isn't the next one down." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That isn't the next one down."
+          }
+        }
+      }
+    },
+    "That was a line. Just tap once." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That was a line. Just tap once."
+          }
+        }
+      }
+    },
+    "That's a different notebook." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's a different notebook."
+          }
+        }
+      }
+    },
+    "That's a little off. Try again, following the row closely." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's a little off. Try again, following the row closely."
+          }
+        }
+      }
+    },
+    "The layout couldn't be saved, so it will be forgotten when you close the app." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The layout couldn't be saved, so it will be forgotten when you close the app."
           }
         }
       }
@@ -474,11 +1024,32 @@
       }
     },
     "This note is not supported by the sample app" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This note is not supported by the sample app"
+          }
+        }
+      }
+    },
+    "Turn voice off" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn voice off"
+          }
+        }
+      }
+    },
+    "Turn voice on" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn voice on"
           }
         }
       }
@@ -493,6 +1064,16 @@
         }
       }
     },
+    "Use your pen on the paper. One small dot, as close to the corner as you can." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use your pen on the paper. One small dot, as close to the corner as you can."
+          }
+        }
+      }
+    },
     "Used Memory" : {
       "localizations" : {
         "en" : {
@@ -503,22 +1084,32 @@
         }
       }
     },
+    "What kind of paper is it?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What kind of paper is it?"
+          }
+        }
+      }
+    },
+    "Width" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Width"
+          }
+        }
+      }
+    },
     "Yes" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yes"
-          }
-        }
-      }
-    },
-    "make event what you want." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "make event what you want."
           }
         }
       }

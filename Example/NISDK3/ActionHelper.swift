@@ -99,32 +99,9 @@ class ActionHelper {
                 if !pageInfo.isEqual(dot.pageInfo) {
                     self.pageInfo = dot.pageInfo
                     
-                    let n = pageInfo.note
-                    var p = pageInfo.page
-                    if p > 0{
-                        p = p - 1
-                    }
-
-                    if n == 234 {
-                        guard let note234Data = NProjParser.shared.getNoteData(note: .note234) else {
-                            print("note234 data is nil")
-                            return
-                        }
-                        self.symbolsInPage = note234Data.symbolList
-                    } else if n == 261 {
-                        guard let note261Data = NProjParser.shared.getNoteData(note: .note261) else {
-                            print("note261 data is nil")
-                            return
-                        }
-                        self.symbolsInPage = note261Data.symbolList
-                    } else {
-                        guard let note261Data = NProjParser.shared.getNoteData(note: .note261) else {
-                            print("note261 data is nil")
-                            return
-                        }
-                        self.symbolsInPage = note261Data.symbolList
-                    }
-                    
+                    // Only the bundled notebooks have known symbol areas
+                    self.symbolsInPage = ScaleHelper.shared.sampleNote(for: pageInfo)
+                        .flatMap { NProjParser.shared.getNoteData(note: $0)?.symbolList }
                 }
                 
                 if dot.dotType == .Down {

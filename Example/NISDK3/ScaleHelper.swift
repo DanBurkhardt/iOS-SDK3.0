@@ -34,7 +34,22 @@ class ScaleHelper {
         return SampleSupportNote(rawValue: "note_\(info.note)")
     }
     
-    private func key(_ info: PageInfo) -> String {
+    /// The layout the user calibrated for this notebook, if there is one.
+    func calibratedLayout(for info: PageInfo) -> NotebookLayout? {
+        return LayoutStore.shared.layout(for: key(info))
+    }
+    
+    func hasLayout(for info: PageInfo) -> Bool {
+        return calibratedLayout(for: info) != nil || sampleNote(for: info) != nil
+    }
+    
+    /// Forget the cached page so a newly calibrated layout is picked up.
+    func reloadLayout(for info: PageInfo) {
+        pages[key(info)] = nil
+    }
+    
+    /// Notebook ID: section, owner and note
+    func key(_ info: PageInfo) -> String {
         return "\(info.section)_\(info.owner)_\(info.note)"
     }
     
@@ -42,7 +57,11 @@ class ScaleHelper {
         if let page = pages[key(info)] { return page }
         var page = defaultPage
         // Every page in the bundled notebooks has the same size, so one lookup per notebook is enough.
-        if let note = sampleNote(for: info),
+        if let layout = calibratedLayout(for: info) {
+            let unit = NotebookLayout.mmPerUnit
+            page = CGRect(x: layout.page.minX / unit, y: layout.page.minY / unit,
+                          width: layout.page.width / unit, height: layout.page.height / unit)
+        } else if let note = sampleNote(for: info),
            let data = NProjParser.shared.getNoteData(note: note)?.pageData(forPage: info.page) {
             page = CGRect(x: CGFloat(data.x1 + data.crop_margin_left) / pointsPerUnit,
                           y: CGFloat(data.y1 + data.crop_margin_top) / pointsPerUnit,
@@ -73,7 +92,7 @@ class ScaleHelper {
     /// Enlarges the page of a notebook without a known layout so these dots fit on it.
     func growPage(toFit dots: [Dot]) {
         var resized = false
-        for dot in dots where sampleNote(for: dot.pageInfo) == nil {
+        for dot in dots where !hasLayout(for: dot.pageInfo) {
             let point = CGPoint(x: CGFloat(dot.x), y: CGFloat(dot.y))
             let page = self.page(for: dot.pageInfo)
             guard growthLimit.contains(point), !page.contains(point) else { continue }

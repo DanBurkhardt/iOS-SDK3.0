@@ -9,6 +9,8 @@
 import UIKit
 import CoreBluetooth
 import NISDK3
+import SwiftUI
+import os
 
 class MainViewController: UIViewController {
     
@@ -29,6 +31,14 @@ class MainViewController: UIViewController {
     var pageSymbolView : PageSymbolView!
     
     var backImageView : UIImageView!
+    let rulingView = RulingView()
+    
+    /// While true, pen input goes to calibration instead of the page. Read on the pen's queue, set from anywhere.
+    private let isCalibrating = OSAllocatedUnfairLock(initialState: false)
+    private var calibration: CalibrationSession?
+    private var calibrationInfo = PageInfo()
+    private lazy var calibrateBtn = UIBarButtonItem(image: UIImage(systemName: "ruler"), style: .plain,
+                                                    target: self, action: #selector(calibrateBtnClicked))
     
     var pageInfo = PageInfo()
     var stroke: [Dot] = []
@@ -53,6 +63,7 @@ class MainViewController: UIViewController {
         backImageView.isHidden = true
         ScaleHelper.shared.onPageResize = { [weak self] in self?.layoutPage() }
         drawingView.addSubview(backImageView)
+        drawingView.addSubview(rulingView)
         drawingView.addSubview(renderStrokeView)
         drawingView.addSubview(pageStrokeView)
         pageSymbolView = PageSymbolView(frame: frame)
@@ -66,6 +77,11 @@ class MainViewController: UIViewController {
         
         pencilSetBtn.isEnabled = false
         pencilSetBtn.tintColor = UIColor.clear
+        
+        calibrateBtn.tintColor = .black
+        calibrateBtn.isHidden = true
+        calibrateBtn.accessibilityLabel = String(localized: "Set up notebook")
+        navigationItem.rightBarButtonItems = [pencilSetBtn, calibrateBtn]
         
 //        noteUpdate(supportNote: .note261)
         symbolViewSet(supportNote: .note261)
@@ -100,6 +116,10 @@ class MainViewController: UIViewController {
         }
         
         PenHelper.shared.dotDelegate = { [weak self] (dot)-> () in
+            if self?.isCalibrating.withLock({ $0 }) == true {
+                DispatchQueue.main.async { self?.calibrate(with: dot) }
+                return
+            }
             self?.stroke.append(dot)
             self?.strokeRefresh.append(dot)
             if dot.dotType == .Down{
@@ -125,6 +145,8 @@ class MainViewController: UIViewController {
                     DispatchQueue.main.async {
                         self?.navigationItem.title = String(localized: "Page \(String(self?.pageInfo.page ?? 0)) Note \(String(self?.pageInfo.note ?? 0))")
                         self?.renderStrokeView.clear()
+                        self?.calibrateBtn.isHidden = false
+                        self?.layoutPage()
                     }
                 }
                 
@@ -134,6 +156,12 @@ class MainViewController: UIViewController {
                 self?.strokeRefreshArr.append(self?.strokeRefresh ?? [])
                 self?.strokeRefresh.removeAll()
                 self?.stroke.removeAll()
+                if !ScaleHelper.shared.hasLayout(for: dot.pageInfo),
+                   !LayoutStore.shared.isSkipped(ScaleHelper.shared.key(dot.pageInfo)) {
+                    // Set now, so the next pen tap already counts as the first corner
+                    self?.isCalibrating.withLock { $0 = true }
+                    DispatchQueue.main.async { self?.startCalibration(for: dot.pageInfo) }
+                }
             }else if dot.dotType == .Move{
 
             }else{
@@ -156,6 +184,7 @@ class MainViewController: UIViewController {
         
         //HoverMode
         PenHelper.shared.hoverDelegate = { (dot) -> () in
+            if self.isCalibrating.withLock({ $0 }) { return }
             self.pageStrokeView.addHoverLayout(dot)
         }
     }
@@ -311,8 +340,70 @@ extension MainViewController {
     func layoutPage() {
         backImageView.isHidden = pageInfo.note == 0
         backImageView.frame = ScaleHelper.shared.pageRect(for: pageInfo, in: pageStrokeView.bounds.size)
+        rulingView.isHidden = backImageView.isHidden
+        rulingView.frame = backImageView.frame
+        rulingView.show(ScaleHelper.shared.calibratedLayout(for: pageInfo))
         renderStrokeView.redraw()
         pageStrokeView.redraw()
+    }
+    
+    @objc private func calibrateBtnClicked() {
+        isCalibrating.withLock { $0 = true }
+        startCalibration(for: pageInfo)
+    }
+    
+    /// Opens the guided setup for this notebook. Everything after this is answered with the pen.
+    func startCalibration(for info: PageInfo) {
+        guard calibration == nil else { return }
+        guard viewIfLoaded?.window != nil, presentedViewController == nil else {
+            // Another screen is open. The next stroke on the page tries again.
+            isCalibrating.withLock { $0 = false }
+            return
+        }
+        let key = ScaleHelper.shared.key(info)
+        let session = CalibrationSession()
+        session.onFinish = { [weak self] layout in
+            let isSaved = LayoutStore.shared.save(layout, for: key)
+            ScaleHelper.shared.reloadLayout(for: info)
+            // Writing counts again right away, even while the "All set" message is showing
+            self?.isCalibrating.withLock { $0 = false }
+            return isSaved
+        }
+        calibration = session
+        calibrationInfo = info
+        
+        let view = CalibrationView(session: session) { [weak self] in
+            self?.finishCalibration()
+        }
+        let controller = UIHostingController(rootView: view)
+        controller.modalPresentationStyle = .fullScreen
+        present(controller, animated: true)
+    }
+    
+    private func finishCalibration() {
+        guard let session = calibration else { return }
+        if session.step != .done {
+            LayoutStore.shared.skip(ScaleHelper.shared.key(calibrationInfo))
+        }
+        calibration = nil
+        isCalibrating.withLock { $0 = false }
+        ScaleHelper.shared.reloadLayout(for: calibrationInfo)
+        if ScaleHelper.shared.calibratedLayout(for: pageInfo) != nil {
+            backImageView.image = nil
+        }
+        layoutPage()
+        dismiss(animated: true)
+    }
+    
+    private func calibrate(with dot: Dot) {
+        guard let calibration else { return }
+        guard ScaleHelper.shared.key(dot.pageInfo) == ScaleHelper.shared.key(calibrationInfo) else {
+            if dot.dotType == .Up { calibration.wrongNotebook() }
+            return
+        }
+        calibration.addPoint(CGPoint(x: CGFloat(dot.x) * NotebookLayout.mmPerUnit,
+                                     y: CGFloat(dot.y) * NotebookLayout.mmPerUnit))
+        if dot.dotType == .Up { calibration.endStroke(page: dot.pageInfo.page) }
     }
     
     func symbolViewSet(supportNote: SampleSupportNote) {
@@ -356,7 +447,8 @@ extension MainViewController {
                 imageName = "\(self.pageInfo.section)_\(self.pageInfo.owner)_\(self.pageInfo.note)_\(self.pageInfo.page % 2)"
                 image = UIImage(named: imageName)
             }
-            self.backImageView.image = image
+            // A calibrated notebook draws its own ruling instead
+            self.backImageView.image = ScaleHelper.shared.calibratedLayout(for: self.pageInfo) == nil ? image : nil
             self.layoutPage()
             
             self.pageSymbolView?.setSymbol(rect, symbollist!)
