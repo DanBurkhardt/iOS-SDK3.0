@@ -18,6 +18,8 @@ class PageStrokeView: UIView {
     }
     
     var dotPath = UIBezierPath()
+    /// Dots of the stroke being written
+    private var currentDots: [Dot] = []
     var shapelayer: CAShapeLayer!
     var x:Double = 0.0
     var y:Double = 0.0
@@ -60,20 +62,38 @@ class PageStrokeView: UIView {
         DispatchQueue.main.async {
             self.hoverLayer.removeFromSuperlayer() //remove hover when draw stroke
 
-            let type = dot.dotType
-            let pointXY = ScaleHelper.shared.getPoint(dot, self.frame.size)
-            switch type {
+            switch dot.dotType {
             case .Down:
-                self.dotPath.move(to: pointXY)
+                self.currentDots = [dot]
+                ScaleHelper.shared.growPage(toFit: [dot])
+                self.redraw()
             case .Move:
-                self.dotPath.addLine(to: pointXY)
+                ScaleHelper.shared.growPage(toFit: [dot])
+                self.currentDots.append(dot)
+                self.append(dot)
                 self.shapelayer.path = self.dotPath.cgPath
-                
             case .Up:
-                self.dotPath.removeAllPoints()
-                break
+                // RenderStrokeView has drawn the finished stroke by now
+                self.currentDots.removeAll()
+                self.redraw()
             }
         }
+    }
+    
+    private func append(_ dot: Dot) {
+        let point = ScaleHelper.shared.getPoint(dot, frame.size)
+        // The SDK can filter out a stroke's Down dot, so start at whichever dot comes first
+        if dotPath.isEmpty {
+            dotPath.move(to: point)
+        } else {
+            dotPath.addLine(to: point)
+        }
+    }
+    
+    func redraw() {
+        dotPath.removeAllPoints()
+        currentDots.forEach(append)
+        shapelayer.path = dotPath.cgPath
     }
     
     //MARK: HoverView

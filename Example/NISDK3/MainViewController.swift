@@ -47,6 +47,11 @@ class MainViewController: UIViewController {
         pageStrokeView = PageStrokeView(frame: frame)
         renderStrokeView = RenderStrokeView(frame: frame)
         backImageView = UIImageView(frame: frame)
+        backImageView.backgroundColor = .white
+        backImageView.layer.borderColor = UIColor.lightGray.cgColor
+        backImageView.layer.borderWidth = 0.5
+        backImageView.isHidden = true
+        ScaleHelper.shared.onPageResize = { [weak self] in self?.layoutPage() }
         drawingView.addSubview(backImageView)
         drawingView.addSubview(renderStrokeView)
         drawingView.addSubview(pageStrokeView)
@@ -100,7 +105,10 @@ class MainViewController: UIViewController {
             if dot.dotType == .Down{
                 
                 if !dot.pageInfo.isEqual(self!.pageInfo){
-                    if self?.pageInfo.note != dot.pageInfo.note{
+                    let noteChanged = self?.pageInfo.note != dot.pageInfo.note
+                    // Set first: the updates below read it from the main queue
+                    self?.pageInfo = dot.pageInfo
+                    if noteChanged{
                         self?.strokeRefresh.removeAll()
                         switch dot.pageInfo.note {
                         case 234:
@@ -112,15 +120,8 @@ class MainViewController: UIViewController {
                         default:
                             self!.noteUpdate(supportNote: .note261)
                             self!.symbolViewSet(supportNote: .note261)
-                            DispatchQueue.main.async {
-                                let alertController = UIAlertController(title: String(localized: "Notice"), message: String(localized: "This note is not supported by the sample app"), preferredStyle: UIAlertController.Style.alert)
-                                let okButton = UIAlertAction(title: String(localized: "OK"), style: UIAlertAction.Style.cancel, handler: nil)
-                                alertController.addAction(okButton)
-                                self?.present(alertController, animated: true, completion: nil)
-                            }
                         }
                     }
-                    self?.pageInfo = dot.pageInfo
                     DispatchQueue.main.async {
                         self?.navigationItem.title = String(localized: "Page \(String(self?.pageInfo.page ?? 0)) Note \(String(self?.pageInfo.note ?? 0))")
                         self?.renderStrokeView.clear()
@@ -179,7 +180,7 @@ class MainViewController: UIViewController {
             self.pageStrokeView.frame.size  = frame.size
             self.renderStrokeView.frame.size  = frame.size
             self.pageSymbolView.frame.size = frame.size
-            self.backImageView.frame.size = frame.size
+            self.layoutPage()
         }
     }
     
@@ -306,6 +307,14 @@ extension MainViewController: CBCentralManagerDelegate {
 }
 
 extension MainViewController {
+    /// Places the page at its true proportions and redraws the ink to match.
+    func layoutPage() {
+        backImageView.isHidden = pageInfo.note == 0
+        backImageView.frame = ScaleHelper.shared.pageRect(for: pageInfo, in: pageStrokeView.bounds.size)
+        renderStrokeView.redraw()
+        pageStrokeView.redraw()
+    }
+    
     func symbolViewSet(supportNote: SampleSupportNote) {
         DispatchQueue.main.async {
             self.pageSymbolView.clearSymbols()
@@ -348,7 +357,7 @@ extension MainViewController {
                 image = UIImage(named: imageName)
             }
             self.backImageView.image = image
-            self.backImageView.frame = self.pageStrokeView.frame
+            self.layoutPage()
             
             self.pageSymbolView?.setSymbol(rect, symbollist!)
             ActivityIndicator.hideActivityIndicator(uiView: self.view)
@@ -363,7 +372,8 @@ extension MainViewController {
 //        let image = UIImage(named: "note_\(pageInfo.note)")
         let image = UIImage(named: supportNote.rawValue)
         DispatchQueue.main.async {
-            self.noteCover.image = image
+            // Don't show another notebook's cover when this one has no layout
+            self.noteCover.image = ScaleHelper.shared.sampleNote(for: self.pageInfo) == nil ? nil : image
         }
         
         pageUpdate(supportNote: supportNote)

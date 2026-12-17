@@ -17,6 +17,9 @@ class RenderStrokeView: UIView {
     var width:Double = 0
     var height:Double = 0
     
+    /// Kept so the ink can be redrawn when the page layout changes
+    private var strokes: [[Dot]] = []
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         viewinit()
@@ -36,7 +39,16 @@ class RenderStrokeView: UIView {
     
     func setStroke(_ dots: [Dot]){
         DispatchQueue.main.async {
+            ScaleHelper.shared.growPage(toFit: dots)
+            self.strokes.append(dots)
             self.drawStrokSimple(dots)
+        }
+    }
+    
+    func redraw() {
+        removeLayers()
+        for dots in strokes {
+            drawStrokSimple(dots)
         }
     }
     
@@ -63,6 +75,11 @@ class RenderStrokeView: UIView {
         self.layer.setNeedsDisplay()
     }
     public func clear(){
+        strokes.removeAll()
+        removeLayers()
+    }
+    
+    private func removeLayers() {
         if let layers = layer.sublayers{
             for l in layers{
                 l.removeFromSuperlayer()
