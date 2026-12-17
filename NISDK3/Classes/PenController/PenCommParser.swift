@@ -1057,6 +1057,7 @@ class PenCommParser {
         } else{
             request.fileData = dividedData
             // 압축 하지 않을 경우에는 압축 후 크기를 반드시 0으로 보내야 함
+            // EN: When not compressing, the size after compression must be sent as 0
             request.sizeAfterZip = 0
             requestLength = UInt32(dividedData.count)
         }

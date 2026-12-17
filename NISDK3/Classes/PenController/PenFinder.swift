@@ -147,12 +147,14 @@ extension PenFinder: CBCentralManagerDelegate {
         }
 
         //펜 3초간 눌렀을때 제공되는 UUID 19F0
+        // EN: UUID 19F0 is provided when the pen is pressed for 3 seconds
         if serviceUUIDs.contains(NEOLAB.PEN_SERVICE_PAIRMODE_UUID) {
 //            N.Log("found service 19F0 Pairing Mode")
         }
         else if (serviceUUIDs.contains(NEOLAB.PEN_SERVICE_UUID) || serviceUUIDs.contains(NEOLAB.PEN_SERVICE_UUID_128)) {
             //                N.Log("found service 19F1 return")
             // TODO: 페어링 아닐때도 연결 가능(retun 하면 페어링모드만)
+            // EN: TODO: Can connect even when not in pairing mode (if we return here, pairing mode only)
 //                return
             
         } else {

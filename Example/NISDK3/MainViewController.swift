@@ -74,7 +74,7 @@ class MainViewController: UIViewController {
                     self?.pencilConBtn.image = UIImage(systemName: "pencil")
                 } else {
                     self?.pencilConBtn.image = UIImage(named: "")
-                    self?.pencilConBtn.title = "Connected"
+                    self?.pencilConBtn.title = String(localized: "Connected")
                 }
             }else{
                 self?.penConnectBool = false
@@ -84,7 +84,7 @@ class MainViewController: UIViewController {
                     self?.pencilConBtn.image = UIImage(systemName: "pencil.slash")
                 } else {
                     self?.pencilConBtn.image = UIImage(named: "")
-                    self?.pencilConBtn.title = "Disconnected"
+                    self?.pencilConBtn.title = String(localized: "Disconnected")
                 }
                 
                 if PenHelper.shared.connectingArr.count > 0{
@@ -113,8 +113,8 @@ class MainViewController: UIViewController {
                             self!.noteUpdate(supportNote: .note261)
                             self!.symbolViewSet(supportNote: .note261)
                             DispatchQueue.main.async {
-                                let alertController = UIAlertController(title: "Notice", message: "This note is not supported by the sample app", preferredStyle: UIAlertController.Style.alert)
-                                let okButton = UIAlertAction(title: "OK", style: UIAlertAction.Style.cancel, handler: nil)
+                                let alertController = UIAlertController(title: String(localized: "Notice"), message: String(localized: "This note is not supported by the sample app"), preferredStyle: UIAlertController.Style.alert)
+                                let okButton = UIAlertAction(title: String(localized: "OK"), style: UIAlertAction.Style.cancel, handler: nil)
                                 alertController.addAction(okButton)
                                 self?.present(alertController, animated: true, completion: nil)
                             }
@@ -122,7 +122,7 @@ class MainViewController: UIViewController {
                     }
                     self?.pageInfo = dot.pageInfo
                     DispatchQueue.main.async {
-                        self?.navigationItem.title = "page \(self?.pageInfo.page ?? 0) note \(self?.pageInfo.note ?? 0)"
+                        self?.navigationItem.title = String(localized: "Page \(String(self?.pageInfo.page ?? 0)) Note \(String(self?.pageInfo.note ?? 0))")
                         self?.renderStrokeView.clear()
                     }
                 }
@@ -312,34 +312,31 @@ extension MainViewController {
             self.renderStrokeView.clear()
             
             var rect = CGRect.zero
-            var page = self.pageInfo.page
             var symbollist:[SymbolData]?
-            if page >= 1{
-                page = page - 1
-            }
-            
             switch supportNote {
             case .note234:
-                guard let note234Data = NProjParser.shared.getNoteData(note: .note234) else {
+                guard let note234Data = NProjParser.shared.getNoteData(note: .note234),
+                  let page = note234Data.pageData(forPage: self.pageInfo.page) else {
                     print("note 234 data is nil")
                     return
                 }
                 symbollist = note234Data.symbolList
-                rect = CGRect(x: CGFloat(note234Data.pageList[page].x1 + note234Data.pageList[page].crop_margin_left),
-                              y: CGFloat(note234Data.pageList[page].y1 + note234Data.pageList[page].crop_margin_top),
-                              width: CGFloat(note234Data.pageList[page].x2 - (note234Data.pageList[page].crop_margin_left + note234Data.pageList[page].crop_margin_right)),
-                              height: CGFloat(note234Data.pageList[page].y2 - (note234Data.pageList[page].crop_margin_top + note234Data.pageList[page].crop_margin_bottom)))
+                rect = CGRect(x: CGFloat(page.x1 + page.crop_margin_left),
+                              y: CGFloat(page.y1 + page.crop_margin_top),
+                              width: CGFloat(page.x2 - (page.crop_margin_left + page.crop_margin_right)),
+                              height: CGFloat(page.y2 - (page.crop_margin_top + page.crop_margin_bottom)))
             case .note261:
-                guard let note261Data = NProjParser.shared.getNoteData(note: .note261) else {
+                guard let note261Data = NProjParser.shared.getNoteData(note: .note261),
+                  let page = note261Data.pageData(forPage: self.pageInfo.page) else {
                     print("note 261 data is nil")
                     return
                 }
                 
                 symbollist = note261Data.symbolList
-                rect = CGRect(x: CGFloat(note261Data.pageList[page].x1 + note261Data.pageList[page].crop_margin_left),
-                              y: CGFloat(note261Data.pageList[page].y1 + note261Data.pageList[page].crop_margin_top),
-                              width: CGFloat(note261Data.pageList[page].x2 - (note261Data.pageList[page].crop_margin_left + note261Data.pageList[page].crop_margin_right)),
-                              height: CGFloat(note261Data.pageList[page].y2 - (note261Data.pageList[page].crop_margin_top + note261Data.pageList[page].crop_margin_bottom)))
+                rect = CGRect(x: CGFloat(page.x1 + page.crop_margin_left),
+                              y: CGFloat(page.y1 + page.crop_margin_top),
+                              width: CGFloat(page.x2 - (page.crop_margin_left + page.crop_margin_right)),
+                              height: CGFloat(page.y2 - (page.crop_margin_top + page.crop_margin_bottom)))
             }
             
             
@@ -373,42 +370,38 @@ extension MainViewController {
     }
     
     func pageUpdate(supportNote: SampleSupportNote){
-        var page = self.pageInfo.page
-        
-        if page >= 1{
-            page = page - 1
-        }
-        
         switch supportNote {
-        case .note234:            guard let note234Data = NProjParser.shared.getNoteData(note: .note234) else {
+        case .note234:            guard let note234Data = NProjParser.shared.getNoteData(note: .note234),
+                  let page = note234Data.pageData(forPage: self.pageInfo.page) else {
                 print("note 234 is nil")
                 return
             }
             
-            self.renderStrokeView.x = Double(note234Data.pageList[page].x1)
-            self.renderStrokeView.y = Double(note234Data.pageList[page].y1)
-            self.renderStrokeView.width = Double(note234Data.pageList[page].x2)
-            self.renderStrokeView.height = Double(note234Data.pageList[page].y2)
+            self.renderStrokeView.x = Double(page.x1)
+            self.renderStrokeView.y = Double(page.y1)
+            self.renderStrokeView.width = Double(page.x2)
+            self.renderStrokeView.height = Double(page.y2)
             
-            self.pageStrokeView.x = Double(note234Data.pageList[page].x1)
-            self.pageStrokeView.y = Double(note234Data.pageList[page].y1)
-            self.pageStrokeView.width = Double(note234Data.pageList[page].x2)
-            self.pageStrokeView.height = Double(note234Data.pageList[page].y2)
+            self.pageStrokeView.x = Double(page.x1)
+            self.pageStrokeView.y = Double(page.y1)
+            self.pageStrokeView.width = Double(page.x2)
+            self.pageStrokeView.height = Double(page.y2)
         case .note261:
-            guard let note261Data = NProjParser.shared.getNoteData(note: .note261) else {
+            guard let note261Data = NProjParser.shared.getNoteData(note: .note261),
+                  let page = note261Data.pageData(forPage: self.pageInfo.page) else {
                 print("note 261 is nil")
                 return
             }
             
-            self.renderStrokeView.x = Double(note261Data.pageList[page].x1)
-            self.renderStrokeView.y = Double(note261Data.pageList[page].y1)
-            self.renderStrokeView.width = Double(note261Data.pageList[page].x2)
-            self.renderStrokeView.height = Double(note261Data.pageList[page].y2)
+            self.renderStrokeView.x = Double(page.x1)
+            self.renderStrokeView.y = Double(page.y1)
+            self.renderStrokeView.width = Double(page.x2)
+            self.renderStrokeView.height = Double(page.y2)
             
-            self.pageStrokeView.x = Double(note261Data.pageList[page].x1)
-            self.pageStrokeView.y = Double(note261Data.pageList[page].y1)
-            self.pageStrokeView.width = Double(note261Data.pageList[page].x2)
-            self.pageStrokeView.height = Double(note261Data.pageList[page].y2)
+            self.pageStrokeView.x = Double(page.x1)
+            self.pageStrokeView.y = Double(page.y1)
+            self.pageStrokeView.width = Double(page.x2)
+            self.pageStrokeView.height = Double(page.y2)
         }
         
         
@@ -449,9 +442,9 @@ extension MainViewController : UIScrollViewDelegate {
 extension MainViewController : SymbolActionProtocol{
     func Event(symbol: SymbolData) {
         DispatchQueue.main.async {
-            let title = "Symbol Event"
-            let ac = UIAlertController(title: title, message: "make event what you want.", preferredStyle: .alert)
-            let defaultAction = UIAlertAction(title: "OK", style: .default, handler: nil)
+            let title = String(localized: "Symbol Event")
+            let ac = UIAlertController(title: title, message: String(localized: "make event what you want."), preferredStyle: .alert)
+            let defaultAction = UIAlertAction(title: String(localized: "OK"), style: .default, handler: nil)
             ac.addAction(defaultAction)
             self.present(ac, animated: true, completion: nil)
         }

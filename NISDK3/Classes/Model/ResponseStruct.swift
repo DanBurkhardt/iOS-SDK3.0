@@ -793,6 +793,7 @@ public struct ProfileStruct {
     public var data: AnyObject?
     
     // length 이후 부터
+    // EN: Starting after the length field
     init(_ d: [UInt8]) {
         name = toString( Array(d[0..<8]))
         guard let profileType = ProfileType(rawValue: d[8]) else {

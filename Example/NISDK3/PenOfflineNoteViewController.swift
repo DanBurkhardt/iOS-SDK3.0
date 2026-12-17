@@ -11,6 +11,13 @@ import NISDK3
 
 enum OfflineCheck{
     case note,page
+    
+    var title: String {
+        switch self {
+        case .note: return String(localized: "Notes")
+        case .page: return String(localized: "Pages")
+        }
+    }
 }
 
 class PenOfflineNoteViewController: UIViewController {
@@ -31,7 +38,7 @@ class PenOfflineNoteViewController: UIViewController {
         didSet {
             
             DispatchQueue.main.async(execute: {
-                self.statusLabel.text = "\(self.dataCheck)"
+                self.statusLabel.text = self.dataCheck.title
                 
                 if self.dataCheck == .note {
                     self.deleteAllPagesButton.isHidden = true
@@ -51,7 +58,7 @@ class PenOfflineNoteViewController: UIViewController {
         super.viewDidLoad()
         
         // as an initial setup, update status label and hide delete all pages button
-        self.statusLabel.text = "\(self.dataCheck)"
+        self.statusLabel.text = self.dataCheck.title
         self.deleteAllPagesButton.isHidden = true
         
         // request offline notes
@@ -70,7 +77,7 @@ class PenOfflineNoteViewController: UIViewController {
             
             guard let self = self else { return }
             
-            let message = errorCode == nil ? "note deleted" : "error"
+            let message = errorCode == nil ? String(localized: "Note deleted") : String(localized: "Error")
             
             showSimpleNotification(message: message, in: self)
             
@@ -84,7 +91,7 @@ class PenOfflineNoteViewController: UIViewController {
         // for pages
         PenHelper.shared.offlinepageDelegate = { [weak self] (pageinfo) -> () in
             self?.pagelist = pageinfo
-            print("페이지리스트 : \(self?.pagelist)")
+            print(String(localized: "Page list: \(String(describing: self?.pagelist))"))
             DispatchQueue.main.async {
                 self?.dataCheck = .page
                 self?.tableView.reloadData() 
@@ -95,7 +102,7 @@ class PenOfflineNoteViewController: UIViewController {
             
             guard let self = self else { return }
             
-            let message = errorCode == nil ? "page deleted" : "error"
+            let message = errorCode == nil ? String(localized: "Page deleted") : String(localized: "Error")
             
             showSimpleNotification(message: message, in: self)
             
@@ -128,7 +135,7 @@ class PenOfflineNoteViewController: UIViewController {
         }
         
         // show a simple popup for confirm to delete all notes or pages
-        let message = "Are you sure you want to delete all ofline pages?"
+        let message = String(localized: "Are you sure you want to delete all offline pages?")
         
         showYesAndNoPopup(message: message, in: self) { [unowned self] in
             
@@ -181,9 +188,9 @@ extension PenOfflineNoteViewController: NoteCellDelegate {
         var message = ""
         switch dataCheck {
         case .note:
-            message = "Are you sure you want to delete this note?"
+            message = String(localized: "Are you sure you want to delete this note?")
         case .page:
-            message = "Are you sure you want to delete this page?"
+            message = String(localized: "Are you sure you want to delete this page?")
         }
         
         showYesAndNoPopup(message: message, in: self) { [unowned self] in
@@ -213,7 +220,7 @@ extension PenOfflineNoteViewController: NoteCellDelegate {
         let alertController = UIAlertController(title: "", message: message, preferredStyle: .alert)
 
         // Yes Action
-        let yesAction = UIAlertAction(title: "Yes", style: .default) { _ in
+        let yesAction = UIAlertAction(title: String(localized: "Yes"), style: .default) { _ in
             
             yesClosure?()
             
@@ -223,7 +230,7 @@ extension PenOfflineNoteViewController: NoteCellDelegate {
         }
         
         // No Action
-        let noAction = UIAlertAction(title: "No", style: .cancel) { _ in
+        let noAction = UIAlertAction(title: String(localized: "No"), style: .cancel) { _ in
             print("User selected No")
             // Handle the "No" response here
         }
@@ -240,10 +247,10 @@ extension PenOfflineNoteViewController: NoteCellDelegate {
     }
     
     func showSimpleNotification(message: String, in viewController: UIViewController) {
-        let alertController = UIAlertController(title: "Notification", message: message, preferredStyle: .alert)
+        let alertController = UIAlertController(title: String(localized: "Notification"), message: message, preferredStyle: .alert)
         
         // OK Action
-        let okAction = UIAlertAction(title: "OK", style: .default) { _ in
+        let okAction = UIAlertAction(title: String(localized: "OK"), style: .default) { _ in
             print("User acknowledged the message")
             // Handle the OK action here
         }
@@ -273,9 +280,9 @@ extension PenOfflineNoteViewController: UITableViewDelegate , UITableViewDataSou
         let cell = tableView.dequeueReusableCell(withIdentifier: "NoteCell", for: indexPath) as! NoteCell
         switch dataCheck {
         case .note:
-            cell.noteLabel.text = "Note \"\(self.notelist[indexPath.row].note)\""
+            cell.noteLabel.text = String(localized: "Note \(String(self.notelist[indexPath.row].note))")
         case .page:
-            cell.noteLabel.text = "Note\"\(self.pagelist?.note ?? 0)\" Page \(self.pagelist?.pages[indexPath.row] ?? 0)"
+            cell.noteLabel.text = String(localized: "Note \(String(self.pagelist?.note ?? 0)) Page \(String(self.pagelist?.pages[indexPath.row] ?? 0))")
         }
         
         cell.delegate = self

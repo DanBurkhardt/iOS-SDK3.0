@@ -1,0 +1,15 @@
+{
+  "originHash" : "32a929e78a9bbbf4a9c71305022bfa1d07a620e64eff12a5a809376866914bd8",
+  "pins" : [
+    {
+      "identity" : "swxmlhash",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/drmohundro/SWXMLHash",
+      "state" : {
+        "revision" : "a4931e5c3bafbedeb1601d3bb76bbe835c6d475a",
+        "version" : "5.0.1"
+      }
+    }
+  ],
+  "version" : 3
+}

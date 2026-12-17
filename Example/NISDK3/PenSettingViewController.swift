@@ -115,59 +115,59 @@ extension PenSettingViewController : UITableViewDataSource,UITableViewDelegate{
         let row = indexPath.row
         let cell = tableView.dequeueReusableCell(withIdentifier: "PenSettinghCell", for: indexPath) as! PenSettinghCell
         if row == 0{
-            cell.SettingName.text = "Pen Name"
+            cell.SettingName.text = String(localized: "Pen Name")
             cell.settingValue.text = "\(penStatus?.localName ?? "NeoLab Pen")"
             cellValueHidden(cell: cell, switchHidden: true, settingValueHidden: false)
         }else if row == 1{
-            cell.SettingName.text = "Pen AutoPowerOff Time"
-            cell.settingValue.text = "\(penStatus?.autoPwrOffTime ?? UInt16(10)) minute. ▼"
+            cell.SettingName.text = String(localized: "Pen Auto Power-Off Time")
+            cell.settingValue.text = String(localized: "\(Int(penStatus?.autoPwrOffTime ?? 10)) minutes") + " ▼"
             cellValueHidden(cell: cell, switchHidden: true, settingValueHidden: false)
         }else if row == 2{
-            cell.SettingName.text = "Password Retry Count"
+            cell.SettingName.text = String(localized: "Password Retry Count")
             cell.settingValue.text = "\(penStatus?.retryCnt ?? UInt8(0)) / \(penStatus?.maxRetryCnt ?? UInt8(10))"
             cellValueHidden(cell: cell, switchHidden: true, settingValueHidden: false)
         }else if row == 3{
-            cell.SettingName.text = "Battery level"
+            cell.SettingName.text = String(localized: "Battery level")
             cell.settingValue.text = "\(penStatus?.battLevel ?? UInt8(0))%"
             cellValueHidden(cell: cell, switchHidden: true, settingValueHidden: false)
         }else if row == 4{
-            cell.SettingName.text = "Used Memory"
+            cell.SettingName.text = String(localized: "Used Memory")
             cell.settingValue.text = "\(penStatus?.memoryUsed ?? UInt8(0))%"
             cellValueHidden(cell: cell, switchHidden: true, settingValueHidden: false)
         }else if row == 5{
-            cell.SettingName.text = "Ben Beep"
+            cell.SettingName.text = String(localized: "Pen Beep")
             cell.OnOffSwitch.isOn = penStatus?.beepOnOff == OnOff.On ? true : false
             cell.OnOffSwitch.tag = 1
             cellValueHidden(cell: cell, switchHidden: false, settingValueHidden: true)
         }else if row == 6{
-            cell.SettingName.text = "Pen AutoPowerOn(When PenTip Down)"
+            cell.SettingName.text = String(localized: "Pen Auto Power-On (When Pen Tip Down)")
             cell.OnOffSwitch.isOn = penStatus?.usePenTipOnOff == OnOff.On ? true : false
             cell.OnOffSwitch.tag = 2
             cellValueHidden(cell: cell, switchHidden: false, settingValueHidden: true)
         }else if row == 7{
-            cell.SettingName.text = "Pen Cap"
+            cell.SettingName.text = String(localized: "Pen Cap")
             cell.OnOffSwitch.isOn = penStatus?.usePenCapOff == OnOff.On ? true : false
             cell.OnOffSwitch.tag = 3
             cellValueHidden(cell: cell, switchHidden: false, settingValueHidden: true)
         }else if row == 8{
-            cell.SettingName.text = "Pen Hover"
+            cell.SettingName.text = String(localized: "Pen Hover")
             cell.OnOffSwitch.isOn = penStatus?.useHover == OnOff.On ? true : false
             cell.OnOffSwitch.tag = 4
             cellValueHidden(cell: cell, switchHidden: false, settingValueHidden: true)
         }else if row == 9{
-            cell.SettingName.text = "Set Pen Password"
+            cell.SettingName.text = String(localized: "Set Pen Password")
             cell.settingValue.text = "▼"
             cellValueHidden(cell: cell, switchHidden: true, settingValueHidden: false)
         }else if row == 10{
-            cell.SettingName.text = "Pen Offline Data"
+            cell.SettingName.text = String(localized: "Pen Offline Data")
             cell.settingValue.text = "▼"
             cellValueHidden(cell: cell, switchHidden: true, settingValueHidden: false)
         }else if row == 11{
-            cell.SettingName.text = "Pen Firmware Update"
+            cell.SettingName.text = String(localized: "Pen Firmware Update")
             cell.settingValue.text = "▼"
             cellValueHidden(cell: cell, switchHidden: true, settingValueHidden: false)
         }else if row == 12{
-            cell.SettingName.text = "펜 에코모드"
+            cell.SettingName.text = String(localized: "Pen Eco Mode")
             cell.OnOffSwitch.isOn = systemInfo?.performanceStep == .lowFrame
             cell.OnOffSwitch.tag = row
             cellValueHidden(cell: cell, switchHidden: false, settingValueHidden: true)
@@ -204,26 +204,26 @@ extension PenSettingViewController : UITableViewDataSource,UITableViewDelegate{
     }
     
     func alert(){
-        let alertController = UIAlertController(title: "Change Password", message: "The password is 4 digits.", preferredStyle: .alert)
+        let alertController = UIAlertController(title: String(localized: "Change Password"), message: String(localized: "The password is 4 digits."), preferredStyle: .alert)
 
-        let saveAction = UIAlertAction(title: "Save", style: .default, handler: { alert -> Void in
+        let saveAction = UIAlertAction(title: String(localized: "Save"), style: .default, handler: { alert -> Void in
             let firstTextField = alertController.textFields![0] as UITextField
             _ = alertController.textFields![1] as UITextField
             PenHelper.shared.pen?.requestSetPassword(firstTextField.text!)
         })
 
-        let cancelAction = UIAlertAction(title: "Cancel", style: .default, handler: nil )
+        let cancelAction = UIAlertAction(title: String(localized: "Cancel"), style: .default, handler: nil )
         
         saveAction.isEnabled = false
 
         alertController.addTextField { (textField : UITextField!) -> Void in
-            textField.placeholder = "Input password"
+            textField.placeholder = String(localized: "Input Password")
             textField.keyboardType = .numberPad
             textField.isSecureTextEntry = true
         }
         
         alertController.addTextField { (textField : UITextField!) -> Void in
-            textField.placeholder = "Confirm password"
+            textField.placeholder = String(localized: "Confirm Password")
             textField.keyboardType = .numberPad
             textField.isSecureTextEntry = true
             

@@ -70,6 +70,7 @@ class PenSearchViewController: UIViewController ,UIGestureRecognizerDelegate{
         super.viewDidAppear(animated)
         DispatchQueue.main.async {
             self.penList.removeAll()
+            self.tableView.reloadData()
 //            UserDefaults.standard.set(nil, forKey: "mac")
             self.penFinder.scan(10.0)
         }
@@ -89,25 +90,26 @@ class PenSearchViewController: UIViewController ,UIGestureRecognizerDelegate{
 
     @IBAction func penSearchRefreshBtnClicked(_ sender: UIButton) {
         penList.removeAll()
+        tableView.reloadData()
         penFinder.scan(10.0)
     }
     
     func alert(){
-        let alertController = UIAlertController(title: "Please Input Password", message: "The password is 4 digits.", preferredStyle: .alert)
+        let alertController = UIAlertController(title: String(localized: "Please Input Password"), message: String(localized: "The password is 4 digits."), preferredStyle: .alert)
 
-            let saveAction = UIAlertAction(title: "OK", style: .default, handler: { alert -> Void in
+            let saveAction = UIAlertAction(title: String(localized: "OK"), style: .default, handler: { alert -> Void in
                 let firstTextField = alertController.textFields![0] as UITextField
                 PenHelper.shared.pen?.requestComparePassword(firstTextField.text!)
             })
 
-            let cancelAction = UIAlertAction(title: "Cancel", style: .default, handler:{ alert -> Void in
+            let cancelAction = UIAlertAction(title: String(localized: "Cancel"), style: .default, handler:{ alert -> Void in
                 PenHelper.shared.connectDelegate?(false)
             })
             
             saveAction.isEnabled = false
 
             alertController.addTextField { (textField : UITextField!) -> Void in
-                textField.placeholder = "Input Password"
+                textField.placeholder = String(localized: "Input Password")
                 textField.keyboardType = .numberPad
                 textField.isSecureTextEntry = true
             }
@@ -151,8 +153,17 @@ extension PenSearchViewController: PenFinderDelegate{
         if pen.subName.isEmpty{
             return
         }
-        penList.append((peripheral, pen))
+        // Called on the Bluetooth queue; penList also backs the table, so only touch it on main.
         DispatchQueue.main.async {
+            // iOS can report the same pen more than once per scan, so keep one row per peripheral.
+            if let index = self.penList.firstIndex(where: { $0.peripheral.identifier == peripheral.identifier }) {
+                // Don't let a report without manufacturer data blank out a known MAC.
+                if !pen.mac.isEmpty {
+                    self.penList[index] = (peripheral, pen)
+                }
+            } else {
+                self.penList.append((peripheral, pen))
+            }
             self.tableView.reloadData()
         }
     }

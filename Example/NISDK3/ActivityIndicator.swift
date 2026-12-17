@@ -34,9 +34,10 @@ class ActivityIndicator: NSObject {
         }
         activityIndicator.center = CGPoint(x:loadingView.frame.size.width / 2, y:loadingView.frame.size.height / 2);
         
-        label.text = "노트를 갱신중.."
+        label.text = String(localized: "Updating note…")
         label.textColor = UIColor.white
         label.textAlignment = .center
+        label.adjustsFontSizeToFitWidth = true
         label.font = label.font.withSize(13)
         label.frame = CGRect(x: 0, y: 80, width: 100, height: 20)
         

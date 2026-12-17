@@ -58,41 +58,56 @@ class PenHelper: PenDelegate{
     func penMessage(_ sender: PenController, _ msg: PenMessage) {
         switch msg {
         case .PEN_AUTHORIZED: // 펜 인증 완료
+            // EN: Pen authorization complete
             print("PEN_AUTHORIZED : - msg : \(msg)")
             penAutorizedDelegate?(true)
             pen?.requestUsingAllNote()
         case .PEN_PASSWORD_REQUEST: // 펜 패스워드 필요
+            // EN: Pen password required
             print("PEN_PASSWORD_REQUEST : - msg : \(msg)")
             penAutorizedDelegate?(false)
         case .PEN_PROFILE: // 펜 정보
+            // EN: Pen information
             print("PEN_PROFILE : - msg : \(msg)")
         case .PEN_SETTING_INFO(let setting): // 펜 세팅 정보
+            // EN: Pen settings information
             print("PEN_SETTING_INFO : - msg : \(msg)")
             penSettingDelegate?(setting)
         case .PEN_SETUP_SUCCESS: //펜 세팅 성공
+            // EN: Pen setup succeeded
             print("PEN_SETUP_SUCCESS : - msg : \(msg)")
         case .PEN_SETUP_FAILURE: // 펜 세팅 실패
+            // EN: Pen setup failed
             print("PEN_SETUP_FAILURE : - msg : \(msg)")
         case .PEN_FW_UPGRADE_STATUS(let percent): // 펜 펌웨어 업그레이드 상태
+            // EN: Pen firmware upgrade status
             print("PEN_FW_UPGRADE_STATUS : - msg : \(msg)")
             penFWUpgradePerDelegate?(percent)
         case .PEN_FW_UPGRADE_SUCCESS: // 펜 펌웨어 업그레이드 성공
+            // EN: Pen firmware upgrade succeeded
             print("PEN_FW_UPGRADE_SUCCESS : - msg : \(msg)")
             fwUpdateSuccessDelegate?(true)
         case .PEN_FW_UPGRADE_FAILURE: // 펜 펌웨어 업그레이드 실패
+            // EN: Pen firmware upgrade failed
             print("PEN_FW_UPGRADE_FAILURE : - msg : \(msg)")
         case .PEN_FW_UPGRADE_SUSPEND: // 펜 펌웨어 업그레이드 일시 중단
+            // EN: Pen firmware upgrade suspended
             print("PEN_FW_UPGRADE_SUSPEND : - msg : \(msg)")
         case .PEN_CONNECTION_FAILURE_BTDUPLICATE: // 펜 연결 실패에 따른 중복 이벤트
+            // EN: Duplicate event caused by a pen connection failure
             print("PEN_CONNECTION_FAILURE_BTDUPLICATE : - msg : \(msg)")
         case .EVENT_LOW_BATTERY: // 펜 배터리 부족
+            // EN: Pen battery low
             print("EVENT_LOW_BATTERY : - msg : \(msg)")
         case .EVENT_DOT_ERROR: // 펜 점그리기 에러
+            // EN: Pen dot drawing error
             print("EVENT_DOT_ERROR : - msg : \(msg)")
         case .EVENT_POWER_OFF: // 펜 전원 꺼짐
+            // EN: Pen powered off
             print("EVENT_POWER_OFF : - msg : \(msg)")
             PenHelper.shared.connectDelegate?(false)
         case .OFFLINE_DATA_NOTE_LIST(let notes): // 펜 오프라인 노트 리스트
+            // EN: Pen offline note list
             print("OFFLINE_DATA_NOTE_LIST : - msg : \(msg)")
             offlinenoteDelegate?(notes)
         case .OFFLINE_DATA_NOTE_DELETE_RES:
@@ -100,6 +115,7 @@ class PenHelper: PenDelegate{
             offlineNoteDeleteDelegate?(nil)
             
         case .OFFLINE_DATA_PAGE_LIST(let pages): // 펜 오프라인 페이지 리스트
+            // EN: Pen offline page list
             print("OFFLINE_DATA_PAGE_LIST : - msg : \(msg)")
             offlinepageDelegate?(pages)
             
@@ -108,17 +124,23 @@ class PenHelper: PenDelegate{
             offlinePageDeleteDelegate?(nil)
             
         case .OFFLINE_DATA_SEND_START: // 펜 오프라인 데이터 보내기 시작
+            // EN: Pen offline data sending started
             print("OFFLINE_DATA_SEND_START : - msg : \(msg)")
         case .OFFLINE_DATA_SEND_STATUS(let percent): // 펜 오프라인 데이터 전송 상태
+            // EN: Pen offline data transfer status
             print("OFFLINE_DATA_SEND_STATUS : - msg : \(msg) , \(percent)")
         case .OFFLINE_DATA_SEND_SUCCESS(let offdata): // 펜 오프라인 데이터 전송 성공
+            // EN: Pen offline data transfer succeeded
             print("OFFLINE_DATA_SEND_SUCCESS : - msg : \(msg)")
             offlinedataDelegate?(offdata)
         case .OFFLINE_DATA_SEND_FAILURE: // 펜 오프라인 데이터 전송 실패
+            // EN: Pen offline data transfer failed
             print("OFFLINE_DATA_SEND_FAILURE : - msg : \(msg)")
         case .PASSWORD_SETUP_SUCCESS: // 펜 패스워드 설정 성공
+            // EN: Pen password setup succeeded
             print("PASSWORD_SETUP_SUCCESS : - msg : \(msg)")
         case .PASSWORD_SETUP_FAILURE: // 펜 패스워드 설정 실패
+            // EN: Pen password setup failed
             print("PASSWORD_SETUP_FAILURE : - msg : \(msg)")
         //Touch and play case
         case .SOUND_RES_STATUS:

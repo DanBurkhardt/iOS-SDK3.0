@@ -16,6 +16,7 @@ public struct SymbolData{
     
     var id : String = "" // Section_Owner_note_page ex) 5_4_1_2
     /// symbole 이 속해있는 페이지
+    /// EN: The page this symbol belongs to
     public var page: Int = 0
     /// Ncode Page ID
     public var pageId: Int = 0

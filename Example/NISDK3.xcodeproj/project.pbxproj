@@ -3,11 +3,14 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		02855B89D78232739AC8D4CA /* Pods_NISDK3_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 613931B5D0A73B64E85AAA50 /* Pods_NISDK3_Example.framework */; };
+		1A8994BF30D3CDCC00ECD554 /* NISDK3 in Frameworks */ = {isa = PBXBuildFile; productRef = 1A8994BE30D3CDCC00ECD554 /* NISDK3 */; };
+		1A8994C230D3CF2600ECD554 /* SWXMLHash in Frameworks */ = {isa = PBXBuildFile; productRef = 1A8994C130D3CF2600ECD554 /* SWXMLHash */; };
+		5CE0E0012EF2000000000001 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE0E0012EF2000000000002 /* SceneDelegate.swift */; };
+		5CE0E0012EF2000000000003 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5CE0E0012EF2000000000004 /* Localizable.xcstrings */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
 		607FACD81AFB9204008FA782 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD71AFB9204008FA782 /* MainViewController.swift */; };
 		607FACDB1AFB9204008FA782 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 607FACD91AFB9204008FA782 /* Main.storyboard */; };
@@ -34,9 +37,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		17241B3AFC499585B094EB68 /* Pods-NISDK3_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NISDK3_Example.release.xcconfig"; path = "Target Support Files/Pods-NISDK3_Example/Pods-NISDK3_Example.release.xcconfig"; sourceTree = "<group>"; };
-		535CBB791150DD57C10CBC83 /* Pods-NISDK3_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NISDK3_Tests.debug.xcconfig"; path = "Target Support Files/Pods-NISDK3_Tests/Pods-NISDK3_Tests.debug.xcconfig"; sourceTree = "<group>"; };
 		536362180C66DD80D188B836 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
+		5CE0E0012EF2000000000002 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		5CE0E0012EF2000000000004 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* NISDK3_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NISDK3_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -44,12 +47,7 @@
 		607FACDA1AFB9204008FA782 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		607FACDC1AFB9204008FA782 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		607FACDF1AFB9204008FA782 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
-		613931B5D0A73B64E85AAA50 /* Pods_NISDK3_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NISDK3_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		69D493A7EC4C23FFB7BD221F /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
-		C5B4009E954D25EE8C3539B0 /* Pods_NISDK3_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NISDK3_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		C932D1FF4A51F1CBD8C27EF5 /* Pods-NISDK3_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NISDK3_Example.debug.xcconfig"; path = "Target Support Files/Pods-NISDK3_Example/Pods-NISDK3_Example.debug.xcconfig"; sourceTree = "<group>"; };
-		D702F68BE7945FDB25BE13DB /* Pods-NISDK3_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NISDK3_Tests.release.xcconfig"; path = "Target Support Files/Pods-NISDK3_Tests/Pods-NISDK3_Tests.release.xcconfig"; sourceTree = "<group>"; };
-		E6A6A9B980D6B739A89FD83D /* NISDK3.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = NISDK3.podspec; path = ../NISDK3.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		F63E0D26252D831A00587CD4 /* PenSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PenSearchViewController.swift; sourceTree = "<group>"; };
 		F63E0D2A252D832A00587CD4 /* PenSettingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PenSettingViewController.swift; sourceTree = "<group>"; };
 		F63E0D2E252D834300587CD4 /* PenPickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PenPickerViewController.swift; sourceTree = "<group>"; };
@@ -75,41 +73,20 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				02855B89D78232739AC8D4CA /* Pods_NISDK3_Example.framework in Frameworks */,
+				1A8994C230D3CF2600ECD554 /* SWXMLHash in Frameworks */,
+				1A8994BF30D3CDCC00ECD554 /* NISDK3 in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		36FC4688047FA6946E53B118 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				C932D1FF4A51F1CBD8C27EF5 /* Pods-NISDK3_Example.debug.xcconfig */,
-				17241B3AFC499585B094EB68 /* Pods-NISDK3_Example.release.xcconfig */,
-				535CBB791150DD57C10CBC83 /* Pods-NISDK3_Tests.debug.xcconfig */,
-				D702F68BE7945FDB25BE13DB /* Pods-NISDK3_Tests.release.xcconfig */,
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
-		3971EC32C8C717676288C5FE /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				613931B5D0A73B64E85AAA50 /* Pods_NISDK3_Example.framework */,
-				C5B4009E954D25EE8C3539B0 /* Pods_NISDK3_Tests.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		607FACC71AFB9204008FA782 = {
 			isa = PBXGroup;
 			children = (
 				607FACF51AFB993E008FA782 /* Podspec Metadata */,
 				607FACD21AFB9204008FA782 /* Example for NISDK3 */,
 				607FACD11AFB9204008FA782 /* Products */,
-				36FC4688047FA6946E53B118 /* Pods */,
-				3971EC32C8C717676288C5FE /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -132,7 +109,9 @@
 				F63E0D56252D83E900587CD4 /* Helper */,
 				F63E0D61252D841700587CD4 /* Resource */,
 				607FACD51AFB9204008FA782 /* AppDelegate.swift */,
+				5CE0E0012EF2000000000002 /* SceneDelegate.swift */,
 				607FACDC1AFB9204008FA782 /* Images.xcassets */,
+				5CE0E0012EF2000000000004 /* Localizable.xcstrings */,
 				607FACDE1AFB9204008FA782 /* LaunchScreen.xib */,
 				607FACD31AFB9204008FA782 /* Supporting Files */,
 			);
@@ -151,7 +130,6 @@
 		607FACF51AFB993E008FA782 /* Podspec Metadata */ = {
 			isa = PBXGroup;
 			children = (
-				E6A6A9B980D6B739A89FD83D /* NISDK3.podspec */,
 				69D493A7EC4C23FFB7BD221F /* README.md */,
 				536362180C66DD80D188B836 /* LICENSE */,
 			);
@@ -234,17 +212,19 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "NISDK3_Example" */;
 			buildPhases = (
-				9F6CF3E152C1326A2746019E /* [CP] Check Pods Manifest.lock */,
 				607FACCC1AFB9204008FA782 /* Sources */,
 				607FACCD1AFB9204008FA782 /* Frameworks */,
 				607FACCE1AFB9204008FA782 /* Resources */,
-				8DEA2B32B939B43A5AF25C0B /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = NISDK3_Example;
+			packageProductDependencies = (
+				1A8994BE30D3CDCC00ECD554 /* NISDK3 */,
+				1A8994C130D3CF2600ECD554 /* SWXMLHash */,
+			);
 			productName = NISDK3;
 			productReference = 607FACD01AFB9204008FA782 /* NISDK3_Example.app */;
 			productType = "com.apple.product-type.application";
@@ -255,13 +235,13 @@
 		607FACC81AFB9204008FA782 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 0830;
-				LastUpgradeCheck = 1240;
+				LastUpgradeCheck = 2730;
 				ORGANIZATIONNAME = CocoaPods;
 				TargetAttributes = {
 					607FACCF1AFB9204008FA782 = {
 						CreatedOnToolsVersion = 6.3.1;
-						DevelopmentTeam = K2APH36C6M;
 						LastSwiftMigration = 0900;
 					};
 				};
@@ -275,6 +255,10 @@
 				Base,
 			);
 			mainGroup = 607FACC71AFB9204008FA782;
+			packageReferences = (
+				1A8994BD30D3CDCC00ECD554 /* XCLocalSwiftPackageReference "../../iOS-SDK3.0" */,
+				1A8994C030D3CF2600ECD554 /* XCRemoteSwiftPackageReference "SWXMLHash" */,
+			);
 			productRefGroup = 607FACD11AFB9204008FA782 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -290,6 +274,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F694ED1F253D61AD00E1F931 /* note_234.nproj in Resources */,
+				5CE0E0012EF2000000000003 /* Localizable.xcstrings in Resources */,
 				607FACDB1AFB9204008FA782 /* Main.storyboard in Resources */,
 				F6A0888E253ECF2000289FA6 /* note_261.nproj in Resources */,
 				607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */,
@@ -298,51 +283,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		8DEA2B32B939B43A5AF25C0B /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-NISDK3_Example/Pods-NISDK3_Example-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/NISDK3/NISDK3.framework",
-				"${BUILT_PRODUCTS_DIR}/SWXMLHash/SWXMLHash.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/NISDK3.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SWXMLHash.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-NISDK3_Example/Pods-NISDK3_Example-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		9F6CF3E152C1326A2746019E /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-NISDK3_Example-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		607FACCC1AFB9204008FA782 /* Sources */ = {
@@ -364,6 +304,7 @@
 				F63743F42946B9DD008ACAA3 /* PenFWUpdateViewController.swift in Sources */,
 				607FACD81AFB9204008FA782 /* MainViewController.swift in Sources */,
 				607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */,
+				5CE0E0012EF2000000000001 /* SceneDelegate.swift in Sources */,
 				F6A08876253E550600289FA6 /* ScaleHelper.swift in Sources */,
 				F63E0D2F252D834300587CD4 /* PenPickerViewController.swift in Sources */,
 				F63E0D3C252D837D00587CD4 /* PageStrokeView.swift in Sources */,
@@ -424,8 +365,10 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 734G2SV3Z2;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -445,6 +388,7 @@
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
@@ -482,8 +426,10 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 734G2SV3Z2;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -495,7 +441,9 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -503,16 +451,18 @@
 		};
 		607FACF01AFB9204008FA782 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C932D1FF4A51F1CBD8C27EF5 /* Pods-NISDK3_Example.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				DEVELOPMENT_TEAM = K2APH36C6M;
 				INFOPLIST_FILE = NISDK3/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = "net.neolab.NISDK3-Example";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.danburkhardt.NISDK3-Example";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
 				SWIFT_VERSION = 5.0;
 			};
@@ -520,16 +470,18 @@
 		};
 		607FACF11AFB9204008FA782 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 17241B3AFC499585B094EB68 /* Pods-NISDK3_Example.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				DEVELOPMENT_TEAM = K2APH36C6M;
 				INFOPLIST_FILE = NISDK3/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = "net.neolab.NISDK3-Example";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.danburkhardt.NISDK3-Example";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
 				SWIFT_VERSION = 5.0;
 			};
@@ -557,6 +509,36 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1A8994BD30D3CDCC00ECD554 /* XCLocalSwiftPackageReference "../../iOS-SDK3.0" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../iOS-SDK3.0";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1A8994C030D3CF2600ECD554 /* XCRemoteSwiftPackageReference "SWXMLHash" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/drmohundro/SWXMLHash";
+			requirement = {
+				kind = exactVersion;
+				version = 5.0.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1A8994BE30D3CDCC00ECD554 /* NISDK3 */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NISDK3;
+		};
+		1A8994C130D3CF2600ECD554 /* SWXMLHash */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1A8994C030D3CF2600ECD554 /* XCRemoteSwiftPackageReference "SWXMLHash" */;
+			productName = SWXMLHash;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 607FACC81AFB9204008FA782 /* Project object */;
 }

@@ -16,12 +16,16 @@ public struct PageData {
     /// ncode page (page Number + Start Page)
     public var pageId: Int = 0
     /// page 좌상단 x 좌표
+    /// EN: page top-left x coordinate
     public var x1: Float = 0
     /// page 좌상단 y 좌표
+    /// EN: page top-left y coordinate
     public var y1: Float = 0
     /// page 우하단 x 좌표
+    /// EN: page bottom-right x coordinate
     public var x2: Float = 0
     /// page 우하단 y 좌표
+    /// EN: page bottom-right y coordinate
     public var y2: Float = 0
     /// crop_margin value left
     public var crop_margin_left: Float = 0

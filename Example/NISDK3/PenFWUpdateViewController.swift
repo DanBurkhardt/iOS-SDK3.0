@@ -63,13 +63,13 @@ class PenFWUpdateViewController: UIViewController {
                     if (self?.penFWVersion ?? "").compare((self?.fwServerVer ?? ""),options: []).rawValue == -1{
                         self?.fwUpdateBtn.isEnabled = true
                         
-                        self?.fwUpdateBtn.setTitle("Firmware update exist.", for: .normal)
+                        self?.fwUpdateBtn.setTitle(String(localized: "Firmware update available"), for: .normal)
                     }else{
-                        self?.fwUpdateBtn.setTitle("Firmware update not exist.", for: .normal)
+                        self?.fwUpdateBtn.setTitle(String(localized: "No firmware update available"), for: .normal)
                     }
                     
-                    self?.penFWVer.text = "Pen FW Ver : \(self?.penFWVersion ?? "")"
-                    self?.penFWLastVer.text = "FW Latest Ver : \(self?.fwServerVer ?? "")"
+                    self?.penFWVer.text = String(localized: "Pen FW Version: \(self?.penFWVersion ?? "")")
+                    self?.penFWLastVer.text = String(localized: "Latest FW Version: \(self?.fwServerVer ?? "")")
                 }
             case .failure(let error):
                 print(error.localizedDescription)
@@ -81,11 +81,14 @@ class PenFWUpdateViewController: UIViewController {
             DispatchQueue.main.async {
                 let numberFormatter = NumberFormatter()
                 numberFormatter.roundingMode = .floor         // 형식을 버림으로 지정
+                // EN: Set the format to round down
                 if per > 10{
                     numberFormatter.minimumSignificantDigits = 3  // 자르길 원하는 자릿수
+                    // EN: Number of digits to truncate to
                     numberFormatter.maximumSignificantDigits = 3
                 }else{
                     numberFormatter.minimumSignificantDigits = 2  // 자르길 원하는 자릿수
+                    // EN: Number of digits to truncate to
                     numberFormatter.maximumSignificantDigits = 2
                 }
                 let originalNum = per
@@ -101,8 +104,8 @@ class PenFWUpdateViewController: UIViewController {
         PenHelper.shared.fwUpdateSuccessDelegate = { [weak self] updateBool in
             if updateBool{
                 DispatchQueue.main.async {
-                    let alertController = UIAlertController(title: "Notice", message: "Firmware update finished. Please reconnect the pen.", preferredStyle: UIAlertController.Style.alert)
-                    let okButton = UIAlertAction(title: "OK", style: UIAlertAction.Style.cancel, handler: { alert -> Void in
+                    let alertController = UIAlertController(title: String(localized: "Notice"), message: String(localized: "Firmware update finished. Please reconnect the pen."), preferredStyle: UIAlertController.Style.alert)
+                    let okButton = UIAlertAction(title: String(localized: "OK"), style: UIAlertAction.Style.cancel, handler: { alert -> Void in
                         let  vc = self?.navigationController?.viewControllers.filter({$0 is MainViewController}).first
                         PenHelper.shared.connectDelegate?(false)
                         self?.navigationController?.popToViewController(vc!, animated: true)
@@ -210,12 +213,12 @@ class PenFWUpdateViewController: UIViewController {
     @IBAction func fwUpdateBtnClicked(_ sender: UIButton) {
         if sender.tag == 1{
             self.perView.isHidden = false
-            sender.setTitle("Cancel Firmware update", for: .normal)
+            sender.setTitle(String(localized: "Cancel Firmware Update"), for: .normal)
             startFirmwareUpdate()
             sender.tag = 2
         }else{
             sender.tag = 1
-            sender.setTitle("Firmware update exist.", for: .normal)
+            sender.setTitle(String(localized: "Firmware update available"), for: .normal)
             cancelTask()
         }
     }

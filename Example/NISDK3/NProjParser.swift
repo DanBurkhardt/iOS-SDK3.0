@@ -12,6 +12,7 @@ import SWXMLHash
 
 /**
  nproj 파일 파서(parser).
+ EN: nproj file parser.
  */
 
 enum SampleSupportNote: String {

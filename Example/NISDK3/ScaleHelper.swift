@@ -46,17 +46,17 @@ class ScaleHelper {
                 sampleNote = .note261
             }
             
-            guard let pageData = NProjParser.shared.getNoteData(note: sampleNote) else {
+            guard let pageData = NProjParser.shared.getNoteData(note: sampleNote)?.pageData(forPage: p.page) else {
                 return
             }
             
-            let crop_margin_left = CGFloat(pageData.pageList[p.page].crop_margin_left)
-            let crop_margin_right = CGFloat(pageData.pageList[p.page].crop_margin_right)
-            let crop_margin_top = CGFloat(pageData.pageList[p.page].crop_margin_top)
-            let crop_margin_bottom = CGFloat(pageData.pageList[p.page].crop_margin_bottom)
+            let crop_margin_left = CGFloat(pageData.crop_margin_left)
+            let crop_margin_right = CGFloat(pageData.crop_margin_right)
+            let crop_margin_top = CGFloat(pageData.crop_margin_top)
+            let crop_margin_bottom = CGFloat(pageData.crop_margin_bottom)
             
-            let pageWidth = CGFloat(pageData.pageList[p.page].x2)
-            let pageHeight = CGFloat(pageData.pageList[p.page].y2)
+            let pageWidth = CGFloat(pageData.x2)
+            let pageHeight = CGFloat(pageData.y2)
             
             let frame: CGRect = CGRect(x: crop_margin_left, y: crop_margin_top, width: pageWidth - (crop_margin_left + crop_margin_right), height: pageHeight - (crop_margin_top + crop_margin_bottom))
             

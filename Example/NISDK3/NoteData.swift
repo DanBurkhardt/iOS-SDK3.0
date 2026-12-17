@@ -28,6 +28,7 @@ public struct NoteData {
     /// note start Page
     public var startPage = 0
     /// note segment Index (분절 북의 경우
+    /// EN: note segment Index (for segmented books)
     public var segmentId = 0
     /// PageData List in Note
     public var pageList: [PageData] = []
@@ -36,6 +37,13 @@ public struct NoteData {
     /// paper size.
     public var paperSize: CGRect?
     
+    /// Layout for a 1-based ncode page number.
+    /// Pages outside this note (e.g. when it stands in for an unsupported notebook)
+    /// use the nearest page. Returns nil only if the note has no pages.
+    func pageData(forPage page: Int) -> PageData? {
+        guard !pageList.isEmpty else { return nil }
+        return pageList[min(max(page - 1, 0), pageList.count - 1)]
+    }
     
     init(xml : XMLIndexer) {
         if let s = xml["nproj"].element?.attribute(by: "version")?.text {

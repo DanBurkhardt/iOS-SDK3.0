@@ -16,13 +16,14 @@ enum SettingOption {
         switch self {
         case .shutdownTime:
             return minSixty()//["10분","20분","40분","60분"] //1분 부터 60분까지로 변경
+            // EN: ["10 min","20 min","40 min","60 min"] // Changed to 1 through 60 minutes
         }
     }
     
     func minSixty() -> [Any]{
         var minArr = Array<Any>()
         for i in 1..<61{
-            minArr.append("\(i) minute")
+            minArr.append(String(localized: "\(i) minutes"))
         }
         return minArr
     }
@@ -45,6 +46,7 @@ class PenPickerViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         if settingOpt == .shutdownTime{
+            pickerTitle.text = String(localized: "Auto Power-Off Time")
             pickerView.selectRow(Int(penStatus?.autoPwrOffTime ?? 1)-1, inComponent:0, animated:true)
         }
     }
