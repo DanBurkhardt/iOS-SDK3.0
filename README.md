@@ -93,6 +93,70 @@ Click the link below to view a beginners guide to Ncode technology.
 NISDK3 Document link : [https://github.com/NeoSmartpen/iOS-SDK3.0/blob/master/NISDK3.pdf ](https://github.com/NeoSmartpen/iOS-SDK3.0/blob/master/NISDK3.pdf)
 
 
+## Example project
+
+The app in [`Example/`](Example) shows how to use the SDK to connect a pen, draw live handwriting and manage the pen. It also includes a guided calibration tool that lets it draw Ncode notebooks it has no layout file for.
+
+### Running it
+
+1. Clone this repository into a folder named `iOS-SDK3.0`. The project looks for the SDK as a local Swift package under that name.
+2. Open `Example/NISDK3.xcodeproj` in Xcode. CocoaPods is not needed.
+3. Choose your development team, then run the `NISDK3-Example` scheme on an iPhone or iPad with iOS 17.6 or later. The iOS Simulator has no Bluetooth, so it can't connect to a pen.
+4. Tap the crossed-out pencil, allow Bluetooth, and choose your pen. If the list is empty, tap refresh.
+
+### Features
+
+| Area | What it does |
+|---|---|
+| **Connection** | Finds nearby pens, lists each one once, connects and disconnects, and asks for the pen's password if it has one |
+| **Live writing** | Draws ink as you write and shows the current page and note number. Pinch to zoom. If hover is turned on, it also shows where the pen tip is |
+| **Page layout** | Draws pages at their true proportions. Includes layouts, page images and covers for notes 234 and 261 (section 3, owner 27) |
+| **Other notebooks** | Offers calibration for any notebook without a layout. If you skip it, the page starts at 130 × 210 mm and grows to fit your writing |
+| **Printed symbols** | Shows an alert when you write on a printed symbol in one of the two included notebooks |
+| **Offline data** | Lists notes and pages stored on the pen, downloads a note's strokes, and deletes notes or pages |
+| **Pen information** | Shows the pen's name, battery level, memory use and password attempts |
+| **Pen settings** | Changes the auto power-off time, auto power-on, beep, pen cap, hover, password, and eco mode on pens that support it |
+| **Firmware** | Checks for, downloads and installs pen firmware |
+| **Localization** | Text set in code is in a string catalog (`Localizable.xcstrings`), currently in English |
+
+The firmware screen contacts NeoLAB's server over HTTP. It is the only part of the example that uses the network.
+
+Ink is kept in memory only. It is cleared when you change pages or close the app.
+
+### Notebook calibration
+
+Calibration works out a notebook's page size and printed ruling from a few pen marks. It needs no layout file, account or internet connection.
+
+It opens by itself after your first stroke in a notebook without a layout. You can also start it with the ruler button once you have written on a page. Each step is shown and spoken, and the app moves on after each pen mark, so you can keep your eyes on the paper. Calibration leaves about a dozen small marks, so use a spare page.
+
+| 1. Corners | 2. Paper type | 3. Spacing | 4. Check |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/calibration-1-corners.png" width="190" alt="Calibration screen asking for a tap on the top left corner"> | <img src="docs/images/calibration-2-paper-type.png" width="190" alt="Page divided into quarters for plain, lined, grid and dotted"> | <img src="docs/images/calibration-3-spacing.png" width="190" alt="Calibration screen asking for a tap on a line a few rows down"> | <img src="docs/images/calibration-4-check.png" width="190" alt="Calibration screen asking to trace a printed row"> |
+| Tap the four corners. The size is matched to a common paper size when it is close to one. | Tap the quarter of your page that matches: plain, lined, grid or dotted. | Tap the top line, the next one, one a few lines down, one near the middle and the bottom one. Grid and dotted paper need one more tap, at the end of the top row. | Trace a printed line. If it matches, the layout is saved. On plain paper, tap the first corner again instead. |
+
+The page is then drawn with its own ruling, with your ink in the right place:
+
+| Lined | Dotted |
+|:---:|:---:|
+| <img src="docs/images/calibration-result-lined.png" width="190" alt="Ink on a calibrated lined page"> | <img src="docs/images/calibration-result-dotted.png" width="190" alt="Ink on a calibrated dotted page"> |
+
+*Screenshots were taken in the iOS Simulator with simulated pen input.*
+
+- **Mistakes:** if a mark doesn't make sense, the app says why and asks again. If the spacing is still uncertain, it asks for another tap.
+- **Optional controls:** correct the page size, start over, mute the voice, or choose Not Now.
+- **Storage:** layouts are saved on the device in `NotebookLayouts.json`, by section, owner and note.
+- **Limitations:** left and right pages share one layout, and printed artwork is not reproduced.
+
+| File | Role |
+|---|---|
+| `CalibrationSession.swift` | Works out the layout from pen strokes. Has no UI or SDK dependencies |
+| `NotebookLayout.swift` | The layout model, its ruling, and storage |
+| `CalibrationView.swift` | The guided screen and spoken instructions |
+| `RulingView.swift` | Draws the ruling behind the ink |
+
+**Possible future SDK feature:** calibration is currently part of the example app only, not the `NISDK3` library. It could be made available in the SDK in the future, so that any app can support Ncode notebooks without needing a layout file for each one.
+
+
 ## LICENSE
 
 Copyright©2017 by NeoLAB Convergence, Inc. All page content is property of NeoLAB Convergence Inc. <https://neolab.net> 
